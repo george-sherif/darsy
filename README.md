@@ -1,57 +1,46 @@
-# درسي / Darsy
+# Darsy (درسي)
 
-ICT 213 — Assignment 2 (Web Technologies). A dynamic course catalogue website built with plain HTML, CSS, and JavaScript.
-
-Repository: `https://github.com/george-sherif/darsy`
+ICT 213 (Web Programming) - Assignment 2.
+A small course website made with plain HTML, CSS, and JavaScript. Students can search and filter courses, open any course page, save courses in the browser, and test DOM selectors.
 
 ## Pages
 
-- `index.html` — course list with live search (`Escape` clears search), category filter, sorting, and enrolment toggle
-- `course.html?id=js` — dynamic course details page loaded from the `?id=` query parameter
-- `contact.html` — contact form with live `blur`/`input` and `submit` validation
-- `selectors.html` — interactive DOM selector playground showing live selector results on the page
+- `index.html`: course list with search, category filter, sorting, and enrol button (`Esc` clears search)
+- `course.html?id=js`: shows one course using the `id` in the URL
+- `contact.html`: contact form with field checks before submit
+- `selectors.html`: page for testing DOM selectors (P10)
 
-## Running Locally
+## How to run
 
-Open `index.html` directly in any modern browser, or run a local static server from the project root:
+Just open `index.html` in the browser, or run a local server from the folder:
 
 ```bash
 python -m http.server 8000
 ```
 
-## Project Structure
+## Files
 
-```text
-index.html          Course catalogue page
-course.html         Dynamic course details page
-contact.html        Contact form page
-selectors.html      DOM selector demo page
-css/style.css       Responsive styles and CSS custom properties
-js/data.js          Courses dataset array
-js/catalogue.js     Filtering, sorting (toSorted), sumPrecise, and event delegation
-js/course.js        URL query parsing and enrolment state
-js/contact.js       Form validation listeners
-js/selectors.js     Interactive DOM selector demonstrations
-design/             Wireframe SVG & PNG exported from Figma
-```
+- `css/style.css` - styles and CSS variables
+- `js/data.js` - array of the 8 courses
+- `js/catalogue.js` - search, filter, sorting (`toSorted`), total hours (`Math.sumPrecise`), and enrol toggle
+- `js/course.js` - reads `?id=` from the URL and shows course details
+- `js/contact.js` - checks name, email, topic, and message
+- `js/selectors.js` - selector buttons logic
+- `design/` - wireframe files
 
-## Team Workflow (GitHub Branches)
+## Team
 
-Each team member works on their assigned branch and opens a Pull Request into `main`:
+Each member works on their own branch and opens a Pull Request to `main`:
 
-1. `git checkout -b <your-branch>`
-2. Edit only your assigned files, commit, and push: `git push -u origin <your-branch>`
-3. Open a Pull Request for review by the Web Team Lead (`George Sherif Samir Zaki`).
-
-| Member | Branch | Responsibility |
+| Member | Branch | Task |
 | --- | --- | --- |
-| George Sherif Samir Zaki | `main` | Web Team Lead — `darsy` repo, `index.html`, architecture, PR reviews & final merge |
+| George Sherif Samir Zaki | `main` | Team leader, repo setup, `index.html`, PR review and merge |
 | Marwan Ahmed | `feat/catalogue-logic` | `js/catalogue.js` (search, filter, `toSorted`, `Math.sumPrecise`, Escape key) |
-| Hamza | `feat/course-page` | `course.html` & `js/course.js` (`?id=` routing, dynamic rendering & `localStorage`) |
-| Marwan Ali | `feat/js-interactions` | `selectors.html`, `js/selectors.js` & real-time `js/contact.js` validation |
-| Hana Abogabal | `feat/contact-html` | `contact.html` semantic form markup & labels structure |
-| Roaa mohamed | `feat/course-data` | `js/data.js` (8-course dataset array content) |
-| Nada Mohamed Ibrahim | `feat/design-wireframe` | `design/wireframe.svg` & `design/wireframe.png` layout & palette |
-| Jumana Girgies | `feat/css-styling` | `css/style.css` theme colors, typography & card/button styling |
-| Nour Magdy | `docs/p8-p9-report` | P8 & P9 report sections writing & formatting check |
-| Nour Mohamed | `docs/qa-screenshots` | P10 & M3 screenshots, mobile check & final QA checklist |
+| Hamza | `feat/course-page` | `course.html` and `js/course.js` (`?id=` routing and `localStorage`) |
+| Marwan Ali | `feat/js-interactions` | `selectors.html`, `js/selectors.js`, and `js/contact.js` validation |
+| Hana Abogabal | `feat/contact-html` | `contact.html` form HTML and labels |
+| Roaa mohamed | `feat/course-data` | `js/data.js` courses array |
+| Nada Mohamed Ibrahim | `feat/design-wireframe` | `design/wireframe.svg` and `design/wireframe.png` |
+| Jumana Girgies | `feat/css-styling` | `css/style.css` colors and card styling |
+| Nour Magdy | `docs/p8-p9-report` | P8 and P9 report sections |
+| Nour Mohamed | `docs/qa-screenshots` | P10 and M3 screenshots and mobile check |
