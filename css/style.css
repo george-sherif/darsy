@@ -534,6 +534,13 @@ form {
   background: var(--danger-bg);
 }
 
+.field input.valid,
+.field textarea.valid,
+.field select.valid {
+  border-color: var(--success);
+  background: #f0fdf4;
+}
+
 .error {
   color: var(--danger);
   font-size: 13px;
@@ -547,6 +554,14 @@ form {
   font-size: 14.5px;
   font-weight: 600;
   margin-top: 14px;
+  min-height: 22px;
+}
+
+.ok-msg.visible {
+  background: var(--success-bg);
+  border: 1px solid #86efac;
+  border-radius: 10px;
+  padding: 12px 14px;
 }
 
 /* DOM Selectors Playground Page */
@@ -563,9 +578,15 @@ form {
   margin-top: 0;
 }
 
+.board-hint {
+  font-size: 14px;
+  color: var(--muted);
+  margin: -4px 0 16px;
+}
+
 .board-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 14px;
   margin-bottom: 16px;
 }
@@ -575,33 +596,134 @@ form {
   border-radius: 12px;
   padding: 16px;
   background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.board .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .board .card h3 {
-  margin: 0 0 8px;
+  margin: 0;
   font-size: 16px;
 }
 
-.board .card p {
-  margin: 12px 0 0;
+.board .card-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.board .card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.board .card-actions button {
+  font-size: 13px;
+  padding: 7px 12px;
 }
 
 .board ul {
   margin: 0;
-  padding-left: 20px;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   color: #334155;
+}
+
+.board ul li {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.dom-highlight {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+  background: var(--accent-soft) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16) !important;
 }
 
 .buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .buttons button {
   font-size: 13px;
   padding: 8px 13px;
+}
+
+.buttons button.active-demo {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.inspector {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.inspector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.inspector-stat {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.inspector-stat .stat-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.inspector-stat .stat-value {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.inspector-stat code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  color: var(--primary);
 }
 
 pre#log {
@@ -611,7 +733,7 @@ pre#log {
   border-radius: 12px;
   font-family: Consolas, "Courier New", monospace;
   font-size: 13.5px;
-  min-height: 150px;
+  min-height: 160px;
   white-space: pre-wrap;
   margin: 0;
   overflow-x: auto;
