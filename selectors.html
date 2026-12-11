@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selectors - درسي</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">درسي<span>DARSY</span></div>
+    <nav>
+      <a href="index.html">Courses</a>
+      <a href="contact.html">Contact</a>
+      <a href="selectors.html" class="active">Selectors</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>DOM selectors</h1>
+    <p class="intro">Press a button and the console under the cards shows what the selector found. This page is the evidence for P10.</p>
+
+    <div class="board" id="board">
+      <h2 id="boardTitle">Sample cards</h2>
+
+      <div class="card" data-course="html" data-level="beginner">
+        <h3>HTML and CSS</h3>
+        <span class="tag">HTML5</span><span class="tag">CSS</span>
+        <p><button data-action="pick">Pick this card</button></p>
+      </div>
+
+      <div class="card" data-course="js" data-level="beginner">
+        <h3>JavaScript</h3>
+        <span class="tag">DOM</span><span class="tag">Events</span>
+        <p><button data-action="pick">Pick this card</button></p>
+      </div>
+
+      <div class="card" data-course="modern-js" data-level="advanced">
+        <h3>New in JavaScript</h3>
+        <span class="tag">ES2026</span>
+        <p><button data-action="pick">Pick this card</button></p>
+      </div>
+
+      <ul id="list">
+        <li>First item</li>
+        <li>Second item</li>
+        <li>Third item</li>
+      </ul>
+    </div>
+
+    <div class="buttons" id="buttons">
+      <button class="plain" data-demo="id">getElementById</button>
+      <button class="plain" data-demo="class">querySelector('.card')</button>
+      <button class="plain" data-demo="attr">[data-level="advanced"]</button>
+      <button class="plain" data-demo="all">querySelectorAll('.tag')</button>
+      <button class="plain" data-demo="closest">closest('.card')</button>
+      <button class="plain" data-demo="dataset">dataset</button>
+      <button class="plain" data-demo="traverse">next / previous</button>
+      <button class="plain" data-demo="clear">Clear</button>
+    </div>
+
+    <pre id="log">Press a button.</pre>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">درسي / Darsy - ICT 213 Assignment 2 - the web team</div>
+</footer>
+
+<script src="js/selectors.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درسي - Darsy - Courses</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">درسي<span>DARSY</span></div>
+    <nav>
+      <a href="index.html" class="active">Courses</a>
+      <a href="contact.html">Contact</a>
+      <a href="selectors.html">Selectors</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Courses</h1>
+    <p class="intro">Eight courses we wish we had in first year. Search by name, teacher or tag, pick a category, and enrol in whatever you want to start with.</p>
+
+    <div class="filters">
+      <div class="row">
+        <div>
+          <label for="search">Search</label>
+          <input id="search" type="text" placeholder="html, sql, Asem...">
+        </div>
+        <div>
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="All">All</option>
+            <option value="Programming">Programming</option>
+            <option value="Design">Design</option>
+            <option value="Data">Data</option>
+            <option value="Networks">Networks</option>
+            <option value="Languages">Languages</option>
+          </select>
+        </div>
+        <div>
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="default">Nothing</option>
+            <option value="students">Most students</option>
+            <option value="price">Cheapest first</option>
+            <option value="title">Name A to Z</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <p class="count" id="count"></p>
+    <div class="courses" id="courseList"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">درسي / Darsy - ICT 213 Assignment 2 - the web team</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/catalogue.js"></script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+/* Darsy - style.css
+   كل الستايل هنا. الألوان فوق في متغيرات عشان أغيرها من مكان واحد. */
+
+:root {
+  --blue: #1f4e79;
+  --light-blue: #e8f0f8;
+  --text: #222;
+  --grey: #666;
+  --line: #ddd;
+  --bg: #fafafa;
+  --red: #b3261e;
+  --green: #1e7a3c;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+header {
+  background: var(--blue);
+  color: #fff;
+  padding: 14px 0;
+}
+
+.wrap {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.logo span {
+  font-size: 13px;
+  font-weight: normal;
+  display: block;
+  letter-spacing: 1px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 16px;
+  font-size: 15px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav a.active {
+  border-bottom: 2px solid #fff;
+}
+
+main {
+  padding: 24px 0 40px;
+}
+
+h1 {
+  font-size: 26px;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 24px 0 10px;
+}
+
+p {
+  color: #333;
+}
+
+.intro {
+  color: var(--grey);
+  margin-bottom: 20px;
+}
+
+/* شريط البحث والفلاتر */
+.filters {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 14px;
+  margin-bottom: 18px;
+}
+
+.filters label {
+  display: block;
+  font-size: 13px;
+  color: var(--grey);
+  margin-bottom: 4px;
+}
+
+.filters input,
+.filters select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  font-size: 15px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.filters .row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filters .row > div {
+  flex: 1;
+  min-width: 180px;
+}
+
+.count {
+  font-size: 14px;
+  color: var(--grey);
+  margin-bottom: 12px;
+}
+
+/* كروت الكورسات */
+.courses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.course {
+  background: #fff;
+  border: 1px solid var(--line);
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.course .top {
+  background: var(--light-blue);
+  color: var(--blue);
+  padding: 14px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.course .body {
+  padding: 14px;
+  flex: 1;
+}
+
+.course h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.course h3 a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.course h3 a:hover {
+  text-decoration: underline;
+}
+
+.course .info {
+  font-size: 13px;
+  color: var(--grey);
+}
+
+.course .bottom {
+  border-top: 1px solid var(--line);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.price {
+  font-weight: bold;
+}
+
+button {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 7px 14px;
+  border: 1px solid var(--blue);
+  background: var(--blue);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #163a5a;
+}
+
+button.done {
+  background: #fff;
+  color: var(--blue);
+}
+
+button.plain {
+  background: #fff;
+  color: var(--text);
+  border-color: var(--line);
+}
+
+/* صفحة الكورس */
+.course-page {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.course-page .left {
+  flex: 2;
+  min-width: 280px;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+
+.course-page .side {
+  flex: 1;
+  min-width: 240px;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+
+.course-page ul {
+  padding-left: 20px;
+}
+
+.course-page li {
+  margin-bottom: 6px;
+}
+
+dl {
+  margin: 0;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+dt {
+  color: var(--grey);
+}
+
+dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+/* الفورم */
+form {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 20px;
+  max-width: 560px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  font-family: inherit;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.field textarea {
+  height: 120px;
+}
+
+.error {
+  color: var(--red);
+  font-size: 13px;
+  min-height: 18px;
+  margin: 4px 0 0;
+}
+
+.bad {
+  border-color: var(--red);
+}
+
+.ok-msg {
+  color: var(--green);
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* صفحة الـ selectors */
+.board {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.board .card {
+  border: 1px solid var(--line);
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.board .card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--light-blue);
+  color: var(--blue);
+  font-size: 12px;
+  padding: 2px 8px;
+  margin-right: 6px;
+}
+
+.buttons button {
+  margin: 0 6px 8px 0;
+  font-size: 13px;
+}
+
+pre#log {
+  background: #1e1e1e;
+  color: #dcdcdc;
+  padding: 14px;
+  font-size: 13px;
+  min-height: 140px;
+  white-space: pre-wrap;
+  margin: 0;
+  overflow-x: auto;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  font-size: 13px;
+  color: var(--grey);
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
