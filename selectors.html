@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Selectors - درسي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <div class="logo">درسي<span>DARSY</span></div>
+    <div class="logo">درسي<span>Darsy</span></div>
     <nav>
       <a href="index.html">Courses</a>
       <a href="contact.html">Contact</a>
@@ -22,27 +25,29 @@
 <main>
   <div class="wrap">
     <h1>DOM selectors</h1>
-    <p class="intro">Press a button and the console under the cards shows what the selector found. This page is the evidence for P10.</p>
+    <p class="intro">Press a button below and the live console shows which DOM node was matched. This page is the interactive evidence for P10.</p>
 
     <div class="board" id="board">
       <h2 id="boardTitle">Sample cards</h2>
 
-      <div class="card" data-course="html" data-level="beginner">
-        <h3>HTML and CSS</h3>
-        <span class="tag">HTML5</span><span class="tag">CSS</span>
-        <p><button data-action="pick">Pick this card</button></p>
-      </div>
+      <div class="board-cards">
+        <div class="card" data-course="html" data-level="beginner">
+          <h3>HTML and CSS</h3>
+          <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS</span></div>
+          <p><button data-action="pick">Pick this card</button></p>
+        </div>
 
-      <div class="card" data-course="js" data-level="beginner">
-        <h3>JavaScript</h3>
-        <span class="tag">DOM</span><span class="tag">Events</span>
-        <p><button data-action="pick">Pick this card</button></p>
-      </div>
+        <div class="card" data-course="js" data-level="beginner">
+          <h3>JavaScript</h3>
+          <div class="tags"><span class="tag">DOM</span><span class="tag">Events</span></div>
+          <p><button data-action="pick">Pick this card</button></p>
+        </div>
 
-      <div class="card" data-course="modern-js" data-level="advanced">
-        <h3>New in JavaScript</h3>
-        <span class="tag">ES2026</span>
-        <p><button data-action="pick">Pick this card</button></p>
+        <div class="card" data-course="modern-js" data-level="advanced">
+          <h3>New in JavaScript</h3>
+          <div class="tags"><span class="tag">ES2026</span></div>
+          <p><button data-action="pick">Pick this card</button></p>
+        </div>
       </div>
 
       <ul id="list">
@@ -68,7 +73,7 @@
 </main>
 
 <footer>
-  <div class="wrap">درسي / Darsy - ICT 213 Assignment 2 - the web team</div>
+  <div class="wrap">درسي / Darsy &middot; ICT 213 Assignment 2 &middot; Web Team</div>
 </footer>
 
 <script src="js/selectors.js"></script>

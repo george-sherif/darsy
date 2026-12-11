@@ -2,6 +2,8 @@
 
 ICT 213 — Assignment 2 (Web Technologies). A dynamic course catalogue website built with plain HTML, CSS, and JavaScript.
 
+Repository: `https://github.com/george-sherif/darsy`
+
 ## Pages
 
 - `index.html` — course list with live search (`Escape` clears search), category filter, sorting, and enrolment toggle
@@ -43,13 +45,13 @@ Each team member works on their assigned branch and opens a Pull Request into `m
 
 | Member | Branch | Responsibility |
 | --- | --- | --- |
-| George Sherif Samir Zaki | `main` | Web Team Lead — repo setup, `index.html`, PR reviews & final merge |
-| Hana Abogabal | `feat/catalogue-logic` | `js/catalogue.js` (search, filter, `toSorted`, `Math.sumPrecise`, Escape key) |
-| Roaa mohamed | `feat/course-page` | `course.html` & `js/course.js` (`?id=` routing & enrolment toggle) |
-| Nada Mohamed Ibrahim | `feat/contact-form` | `contact.html` & `js/contact.js` (real-time `blur`/`input`/`submit` validation) |
-| Jumana Girgies | `feat/selectors-demo` | `selectors.html` & `js/selectors.js` (interactive DOM selectors) |
-| Nour Magdy | `feat/responsive-css` | `css/style.css` (CSS variables, flexbox grid & mobile responsiveness) |
-| Nour Mohamed | `feat/course-data` | `js/data.js` dataset & P8 report section |
-| Marwan Ali | `docs/p9-section` | P9 report section (variables, functions, arrays, events & embedding) |
-| Hamza | `docs/p10-evidence` | P10 & M3 event-listener testing, screenshots & P10 report section |
-| Marwan Ahmed | `feat/design-wireframes` | `design/` wireframes/Figma frames, M3 ES2026 research & final QA |
+| George Sherif Samir Zaki | `main` | Web Team Lead — `darsy` repo, `index.html`, architecture, PR reviews & final merge |
+| Marwan Ahmed | `feat/catalogue-logic` | `js/catalogue.js` (search, filter, `toSorted`, `Math.sumPrecise`, Escape key) |
+| Hamza | `feat/course-page` | `course.html` & `js/course.js` (`?id=` routing, dynamic rendering & `localStorage`) |
+| Marwan Ali | `feat/js-interactions` | `selectors.html`, `js/selectors.js` & real-time `js/contact.js` validation |
+| Hana Abogabal | `feat/contact-html` | `contact.html` semantic form markup & labels structure |
+| Roaa mohamed | `feat/course-data` | `js/data.js` (8-course dataset array content) |
+| Nada Mohamed Ibrahim | `feat/design-wireframe` | `design/wireframe.svg` & `design/wireframe.png` layout & palette |
+| Jumana Girgies | `feat/css-styling` | `css/style.css` theme colors, typography & card/button styling |
+| Nour Magdy | `docs/p8-p9-report` | P8 & P9 report sections writing & formatting check |
+| Nour Mohamed | `docs/qa-screenshots` | P10 & M3 screenshots, mobile check & final QA checklist |

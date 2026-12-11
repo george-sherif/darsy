@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>درسي - Darsy - Courses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <div class="logo">درسي<span>DARSY</span></div>
+    <div class="logo">درسي<span>Darsy</span></div>
     <nav>
       <a href="index.html" class="active">Courses</a>
       <a href="contact.html">Contact</a>
@@ -21,14 +24,19 @@
 
 <main>
   <div class="wrap">
-    <h1>Courses</h1>
-    <p class="intro">Eight courses we wish we had in first year. Search by name, teacher or tag, pick a category, and enrol in whatever you want to start with.</p>
+    <section class="hero">
+      <div>
+        <h1>Explore practical tech courses</h1>
+        <p class="intro">Eight courses we wish we had in first year. Search by title, instructor, or topic tag, filter by category, and save what you want to start next.</p>
+      </div>
+      <div class="hero-badge">ICT 213 &middot; Web Team Project</div>
+    </section>
 
     <div class="filters">
       <div class="row">
         <div>
           <label for="search">Search</label>
-          <input id="search" type="text" placeholder="html, sql, Asem...">
+          <input id="search" type="text" placeholder="html, sql, Asem... (Esc to clear)">
         </div>
         <div>
           <label for="category">Category</label>
@@ -44,7 +52,7 @@
         <div>
           <label for="sort">Sort by</label>
           <select id="sort">
-            <option value="default">Nothing</option>
+            <option value="default">Default order</option>
             <option value="students">Most students</option>
             <option value="price">Cheapest first</option>
             <option value="title">Name A to Z</option>
@@ -59,7 +67,7 @@
 </main>
 
 <footer>
-  <div class="wrap">درسي / Darsy - ICT 213 Assignment 2 - the web team</div>
+  <div class="wrap">درسي / Darsy &middot; ICT 213 Assignment 2 &middot; Web Team</div>
 </footer>
 
 <script src="js/data.js"></script>

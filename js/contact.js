@@ -21,7 +21,11 @@ function checkField(name, value) {
     message = "Write a bit more, at least 20 characters.";
   }
 
+  const input = form.elements[name];
   errorBox.textContent = message;
+  if (input) {
+    input.classList.toggle("bad", message !== "");
+  }
   return message === "";
 }
 

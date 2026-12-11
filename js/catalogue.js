@@ -67,12 +67,20 @@ function showCourses() {
 
     const isEnrolled = enrolled.indexOf(course.id) !== -1;
 
+    const tagsHtml = course.tags.map(function (tag) {
+      return '<span class="tag">' + tag + '</span>';
+    }).join("");
+
     card.innerHTML =
-      '<div class="top">' + course.category + ' / ' + course.level + '</div>' +
+      '<div class="top">' +
+        '<span class="badge">' + course.category + '</span>' +
+        '<span class="badge level">' + course.level + '</span>' +
+      '</div>' +
       '<div class="body">' +
         '<h3><a href="course.html?id=' + course.id + '">' + course.title + '</a></h3>' +
         '<p class="info">' + course.about + '</p>' +
-        '<p class="info">' + course.teacher + ' &middot; ' + course.hours + ' hours &middot; ' + course.students + ' students</p>' +
+        '<div class="tags">' + tagsHtml + '</div>' +
+        '<p class="meta">' + course.teacher + ' &middot; ' + course.hours + ' hours &middot; ' + course.students + ' students</p>' +
       '</div>' +
       '<div class="bottom">' +
         '<span class="price">' + course.price + ' EGP</span>' +
