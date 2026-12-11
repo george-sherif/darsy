@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Selectors - درسي</title>
+<title>Selectors Playground - درسي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,51 +24,103 @@
 
 <main>
   <div class="wrap">
-    <h1>DOM selectors</h1>
-    <p class="intro">Press a button below and the live console shows which DOM node was matched. This page is the interactive evidence for P10.</p>
+    <h1>DOM Selectors Playground</h1>
+    <p class="intro">Interactive workspace demonstrating <code>getElementById</code>, <code>querySelector</code>, <code>querySelectorAll</code>, <code>closest</code>, and <code>dataset</code> (P10).</p>
 
-    <div class="board" id="board">
-      <h2 id="boardTitle">Sample cards</h2>
+    <section class="board" id="board" aria-labelledby="boardTitle">
+      <h2 id="boardTitle">Sample Course Cards</h2>
+      <p class="board-hint">Run any selector demo below, or click directly on a card's nested button or tag to test event delegation with <code>closest('.card')</code>.</p>
 
       <div class="board-cards">
-        <div class="card" data-course="html" data-level="beginner">
-          <h3>HTML and CSS</h3>
-          <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS</span></div>
-          <p><button data-action="pick">Pick this card</button></p>
-        </div>
+        <article class="card" data-course="html-css" data-level="beginner" data-status="available" data-picks="0">
+          <div class="card-header">
+            <h3>HTML &amp; CSS</h3>
+            <span class="badge level" data-role="level-badge">beginner</span>
+          </div>
+          <div class="tags">
+            <span class="tag" data-topic="markup">HTML5</span>
+            <span class="tag" data-topic="styling">CSS3</span>
+          </div>
+          <p class="card-meta" data-role="meta-text">Status: available &middot; Picks: 0</p>
+          <div class="card-actions">
+            <button type="button" data-action="pick">Pick card</button>
+            <button type="button" class="plain" data-action="cycle-level">Cycle level</button>
+          </div>
+        </article>
 
-        <div class="card" data-course="js" data-level="beginner">
-          <h3>JavaScript</h3>
-          <div class="tags"><span class="tag">DOM</span><span class="tag">Events</span></div>
-          <p><button data-action="pick">Pick this card</button></p>
-        </div>
+        <article class="card" data-course="javascript" data-level="intermediate" data-status="available" data-picks="0">
+          <div class="card-header">
+            <h3>JavaScript Essentials</h3>
+            <span class="badge level" data-role="level-badge">intermediate</span>
+          </div>
+          <div class="tags">
+            <span class="tag" data-topic="dom">DOM</span>
+            <span class="tag" data-topic="events">Events</span>
+          </div>
+          <p class="card-meta" data-role="meta-text">Status: available &middot; Picks: 0</p>
+          <div class="card-actions">
+            <button type="button" data-action="pick">Pick card</button>
+            <button type="button" class="plain" data-action="cycle-level">Cycle level</button>
+          </div>
+        </article>
 
-        <div class="card" data-course="modern-js" data-level="advanced">
-          <h3>New in JavaScript</h3>
-          <div class="tags"><span class="tag">ES2026</span></div>
-          <p><button data-action="pick">Pick this card</button></p>
+        <article class="card" data-course="modern-js" data-level="advanced" data-status="featured" data-picks="0">
+          <div class="card-header">
+            <h3>Modern JavaScript</h3>
+            <span class="badge level" data-role="level-badge">advanced</span>
+          </div>
+          <div class="tags">
+            <span class="tag" data-topic="es2026">ES2026</span>
+            <span class="tag" data-topic="async">Async</span>
+          </div>
+          <p class="card-meta" data-role="meta-text">Status: featured &middot; Picks: 0</p>
+          <div class="card-actions">
+            <button type="button" data-action="pick">Pick card</button>
+            <button type="button" class="plain" data-action="cycle-level">Cycle level</button>
+          </div>
+        </article>
+      </div>
+
+      <ul id="list" aria-label="Sample learning steps">
+        <li data-step="1">1. Inspect DOM nodes</li>
+        <li data-step="2">2. Delegate nested events</li>
+        <li data-step="3">3. Read &amp; update dataset</li>
+      </ul>
+    </section>
+
+    <div class="buttons" id="buttons" role="toolbar" aria-label="DOM selector demos">
+      <button type="button" class="plain" data-demo="id">getElementById</button>
+      <button type="button" class="plain" data-demo="query-first">querySelector('.card')</button>
+      <button type="button" class="plain" data-demo="query-attr">querySelector('[data-level="advanced"]')</button>
+      <button type="button" class="plain" data-demo="query-all">querySelectorAll('.tag')</button>
+      <button type="button" class="plain" data-demo="closest">closest('.card')</button>
+      <button type="button" class="plain" data-demo="dataset-read">dataset (Read)</button>
+      <button type="button" class="plain" data-demo="dataset-update">dataset (Update)</button>
+      <button type="button" class="plain" data-demo="reset">Reset</button>
+    </div>
+
+    <section class="inspector" aria-label="Live DOM inspector">
+      <div class="inspector-grid">
+        <div class="inspector-stat">
+          <span class="stat-label">Method / Selector</span>
+          <span class="stat-value"><code id="inspectorMethod">None yet</code></span>
+        </div>
+        <div class="inspector-stat">
+          <span class="stat-label">Matched Elements</span>
+          <span class="stat-value" id="inspectorCount">0</span>
+        </div>
+        <div class="inspector-stat">
+          <span class="stat-label">Primary Element</span>
+          <span class="stat-value"><code id="inspectorElement">&mdash;</code></span>
+        </div>
+        <div class="inspector-stat">
+          <span class="stat-label">Dataset Entries</span>
+          <span class="stat-value"><code id="inspectorDataset">&mdash;</code></span>
         </div>
       </div>
 
-      <ul id="list">
-        <li>First item</li>
-        <li>Second item</li>
-        <li>Third item</li>
-      </ul>
-    </div>
-
-    <div class="buttons" id="buttons">
-      <button class="plain" data-demo="id">getElementById</button>
-      <button class="plain" data-demo="class">querySelector('.card')</button>
-      <button class="plain" data-demo="attr">[data-level="advanced"]</button>
-      <button class="plain" data-demo="all">querySelectorAll('.tag')</button>
-      <button class="plain" data-demo="closest">closest('.card')</button>
-      <button class="plain" data-demo="dataset">dataset</button>
-      <button class="plain" data-demo="traverse">next / previous</button>
-      <button class="plain" data-demo="clear">Clear</button>
-    </div>
-
-    <pre id="log">Press a button.</pre>
+      <pre id="log" aria-live="polite">Select a DOM API button above or click a nested element inside any card to inspect the match.</pre>
+    </section>
   </div>
 </main>
 
@@ -76,6 +128,6 @@
   <div class="wrap">درسي / Darsy &middot; ICT 213 Assignment 2 &middot; Web Team</div>
 </footer>
 
-<script src="js/selectors.js"></script>
+<script src="js/selectors.js" defer></script>
 </body>
 </html>
