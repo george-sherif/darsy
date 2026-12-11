@@ -61,7 +61,7 @@ const courses = [
     level: "Beginner",
     hours: 22,
     price: 600,
-    students: 1130,
+    students: 1300,
     teacher: "Eng. Ibrahim Khalil",
     tags: ["SQL", "Tables", "Joins"],
     about: "Turn a problem into tables and then ask the tables questions.",
@@ -105,5 +105,18 @@ const courses = [
     tags: ["Writing", "Presentations"],
     about: "Write a bug report and a README that somebody else can actually follow.",
     modules: ["Vocabulary", "Bug reports", "README", "Presenting"]
+  },
+  {
+    id: "security",
+    title: "Web Security Basics",
+    category: "Networks",
+    level: "Beginner",
+    hours: 18,
+    price: 750,
+    students: 860,
+    teacher: "Eng. Salma Youssef",
+    tags: ["Security", "XSS", "HTTPS"],
+    about: "Common web risks and how to avoid them: XSS, SQL injection and safe authentication.",
+    modules: ["How Attacks Work", "XSS & Injection", "Auth & Sessions", "HTTPS & Headers"]
   }
 ];
