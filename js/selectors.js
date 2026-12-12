@@ -1,464 +1,189 @@
-/**
- * DOM Selectors Playground (P10)
- * Demonstrates getElementById, querySelector, querySelectorAll, closest, and dataset
- * with visual element highlighting, live inspection, event delegation, and state reset.
- */
 (() => {
   "use strict";
+  const HIGHLIGHT = "dom-highlight";
+  const ACTIVE_BTN = "active-demo";
+  const LEVELS = ["beginner", "intermediate", "advanced"];
+  const DEFAULT_LOG = "Select a DOM API button above or click a nested element inside any card to inspect the match.";
 
-  /* -------------------------------------------------------------------------
-   * 1. Configuration & Constants
-   * ---------------------------------------------------------------------- */
-  const CONFIG = {
-    highlightClass: "dom-highlight",
-    activeButtonClass: "active-demo",
-    levels: ["beginner", "intermediate", "advanced"],
-    defaultLog:
-      "Select a DOM API button above or click a nested element inside any card to inspect the match."
-  };
-
-  /* -------------------------------------------------------------------------
-   * 2. Pure Formatting & State Helpers
-   * ---------------------------------------------------------------------- */
-
-  /**
-   * Formats an element's tag, id, classes, and text snippet for inspection.
-   * @param {Element | null} element
-   * @returns {string}
-   */
-  function describeElement(element) {
-    if (!element) {
-      return "null";
-    }
-
-    const tag = element.tagName.toLowerCase();
-    const idPart = element.id ? `#${element.id}` : "";
-    const classList = Array.from(element.classList).filter(
-      (cls) => cls !== CONFIG.highlightClass
-    );
-    const classPart = classList.length > 0 ? `.${classList.join(".")}` : "";
-    const preview = element.textContent.trim().replace(/\s+/g, " ").slice(0, 48);
-
-    return `<${tag}${idPart}${classPart}> "${preview}"`;
+  function describeElement(el) {
+    if (!el) return "null";
+    const id = el.id ? `#${el.id}` : "";
+    const classes = Array.from(el.classList).filter((c) => c !== HIGHLIGHT);
+    const classPart = classes.length ? `.${classes.join(".")}` : "";
+    const preview = el.textContent.trim().replace(/\s+/g, " ").slice(0, 48);
+    return `<${el.tagName.toLowerCase()}${id}${classPart}> "${preview}"`;
   }
 
-  /**
-   * Formats an element's dataset object into a readable key=value summary.
-   * @param {HTMLElement | null} element
-   * @returns {string}
-   */
-  function formatDataset(element) {
-    if (!element || !element.dataset) {
-      return "none";
-    }
-
-    const entries = Object.entries(element.dataset);
-    if (entries.length === 0) {
-      return "none";
-    }
-
-    return entries.map(([key, value]) => `${key}="${value}"`).join(", ");
+  function formatDataset(el) {
+    const entries = el && el.dataset ? Object.entries(el.dataset) : [];
+    return entries.length ? entries.map(([k, v]) => `${k}="${v}"`).join(", ") : "none";
   }
 
-  /**
-   * Returns the next course level in the cycle.
-   * @param {string} currentLevel
-   * @returns {string}
-   */
-  function getNextLevel(currentLevel) {
-    const index = CONFIG.levels.indexOf(currentLevel);
-    const nextIndex = (index + 1) % CONFIG.levels.length;
-    return CONFIG.levels[nextIndex];
+  function nextLevel(current) {
+    return LEVELS[(LEVELS.indexOf(current) + 1) % LEVELS.length];
   }
 
-  /**
-   * Builds a multi-line inspector log report for matched DOM elements.
-   * @param {string} methodLabel
-   * @param {Element[]} elements
-   * @param {string[]} [notes]
-   * @returns {string}
-   */
   function buildLogReport(methodLabel, elements, notes = []) {
-    const lines = [
-      `Method : ${methodLabel}`,
-      `Matches: ${elements.length}`
-    ];
-
-    if (notes.length > 0) {
-      lines.push(...notes.map((note) => `Note   : ${note}`));
-    }
-
-    if (elements.length === 0) {
+    const lines = [`Method : ${methodLabel}`, `Matches: ${elements.length}`];
+    notes.forEach((note) => lines.push(`Note   : ${note}`));
+    if (!elements.length) {
       lines.push("Result : No matching elements found.");
       return lines.join("\n");
     }
-
     lines.push("Details:");
-    elements.forEach((el, index) => {
-      lines.push(`  [${index + 1}] ${describeElement(el)}`);
-      const datasetSummary = formatDataset(el);
-      if (datasetSummary !== "none") {
-        lines.push(`      dataset -> { ${datasetSummary} }`);
-      }
+    elements.forEach((el, i) => {
+      lines.push(`  [${i + 1}] ${describeElement(el)}`);
+      const ds = formatDataset(el);
+      if (ds !== "none") lines.push(`      dataset -> { ${ds} }`);
     });
-
     return lines.join("\n");
   }
 
-  /* -------------------------------------------------------------------------
-   * 3. DOM Querying & UI Rendering Helpers
-   * ---------------------------------------------------------------------- */
-
-  /**
-   * Captures the initial dataset values of all sample cards so Reset can restore them.
-   * @param {HTMLElement} board
-   * @returns {Map<HTMLElement, Record<string, string>>}
-   */
-  function captureInitialCardState(board) {
-    const snapshot = new Map();
-    const cards = board.querySelectorAll(".card");
-
-    cards.forEach((card) => {
-      snapshot.set(card, { ...card.dataset });
-    });
-
-    return snapshot;
-  }
-
-  /**
-   * Syncs a card's visible level badge and meta text with its current dataset attributes.
-   * @param {HTMLElement} card
-   */
   function syncCardUI(card) {
-    const levelBadge = card.querySelector('[data-role="level-badge"]');
-    const metaText = card.querySelector('[data-role="meta-text"]');
-
-    if (levelBadge) {
-      levelBadge.textContent = card.dataset.level || "";
-    }
-
-    if (metaText) {
-      const status = card.dataset.status || "available";
-      const picks = card.dataset.picks || "0";
-      metaText.textContent = `Status: ${status} · Picks: ${picks}`;
-    }
+    const badge = card.querySelector('[data-role="level-badge"]');
+    const meta = card.querySelector('[data-role="meta-text"]');
+    if (badge) badge.textContent = card.dataset.level || "";
+    if (meta) meta.textContent = `Status: ${card.dataset.status || "available"} · Picks: ${card.dataset.picks || "0"}`;
   }
 
-  /**
-   * Removes highlight styling from all previously highlighted elements.
-   * @param {HTMLElement} board
-   */
-  function clearHighlights(board) {
-    board.querySelectorAll(`.${CONFIG.highlightClass}`).forEach((el) => {
-      el.classList.remove(CONFIG.highlightClass);
-    });
+  function highlight(board, elements) {
+    board.querySelectorAll(`.${HIGHLIGHT}`).forEach((el) => el.classList.remove(HIGHLIGHT));
+    elements.forEach((el) => el && el.classList && el.classList.add(HIGHLIGHT));
   }
 
-  /**
-   * Highlights the matched elements inside the playground board.
-   * @param {HTMLElement} board
-   * @param {Element[]} elements
-   */
-  function highlightElements(board, elements) {
-    clearHighlights(board);
-    elements.forEach((el) => {
-      if (el && el.classList) {
-        el.classList.add(CONFIG.highlightClass);
-      }
-    });
+  function setActiveButton(toolbar, activeBtn) {
+    toolbar.querySelectorAll("button").forEach((btn) => btn.classList.toggle(ACTIVE_BTN, btn === activeBtn));
   }
 
-  /**
-   * Updates the active state on toolbar buttons.
-   * @param {HTMLElement} toolbar
-   * @param {HTMLElement | null} activeButton
-   */
-  function setActiveToolbarButton(toolbar, activeButton) {
-    toolbar.querySelectorAll("button").forEach((btn) => {
-      btn.classList.toggle(CONFIG.activeButtonClass, btn === activeButton);
-    });
-  }
-
-  /**
-   * Renders the inspector summary tiles and formatted log output.
-   * @param {object} ui
-   * @param {string} methodLabel
-   * @param {Element[]} elements
-   * @param {string[]} [notes]
-   */
-  function renderInspector(ui, methodLabel, elements, notes = []) {
+  function inspect(ui, methodLabel, elements, notes = [], highlightBoard = true) {
+    if (highlightBoard) highlight(ui.board, elements);
     const primary = elements[0] || null;
-
     ui.method.textContent = methodLabel;
     ui.count.textContent = String(elements.length);
-    ui.element.textContent = primary
-      ? `<${primary.tagName.toLowerCase()}${primary.id ? `#${primary.id}` : ""}>`
-      : "none";
+    ui.element.textContent = primary ? `<${primary.tagName.toLowerCase()}${primary.id ? `#${primary.id}` : ""}>` : "none";
     ui.dataset.textContent = primary ? formatDataset(primary) : "none";
     ui.log.textContent = buildLogReport(methodLabel, elements, notes);
   }
 
-  /**
-   * Resets highlights, card datasets, UI badges, active button state, and inspector output.
-   * @param {object} ui
-   * @param {Map<HTMLElement, Record<string, string>>} initialCardState
-   */
-  function resetPlayground(ui, initialCardState) {
-    clearHighlights(ui.board);
-    setActiveToolbarButton(ui.buttons, null);
-
-    initialCardState.forEach((savedDataset, card) => {
-      Object.keys(card.dataset).forEach((key) => {
-        delete card.dataset[key];
-      });
-      Object.entries(savedDataset).forEach(([key, value]) => {
-        card.dataset[key] = value;
-      });
+  function resetPlayground(ui, snapshot) {
+    highlight(ui.board, []);
+    setActiveButton(ui.buttons, null);
+    snapshot.forEach((saved, card) => {
+      Object.keys(card.dataset).forEach((k) => delete card.dataset[k]);
+      Object.entries(saved).forEach(([k, v]) => { card.dataset[k] = v; });
       syncCardUI(card);
     });
-
     ui.method.textContent = "None yet";
     ui.count.textContent = "0";
     ui.element.textContent = "—";
     ui.dataset.textContent = "—";
-    ui.log.textContent = CONFIG.defaultLog;
+    ui.log.textContent = DEFAULT_LOG;
   }
 
-  /* -------------------------------------------------------------------------
-   * 4. Demo Handlers & Event Listeners
-   * ---------------------------------------------------------------------- */
+  const demos = {
+    id: (ui) => {
+      const el = document.getElementById("boardTitle");
+      inspect(ui, "document.getElementById('boardTitle')", el ? [el] : []);
+    },
+    "query-first": (ui) => {
+      const el = document.querySelector("#board .card");
+      inspect(ui, "document.querySelector('.card')", el ? [el] : [], ["Returns only the first matching element in document order."]);
+    },
+    "query-attr": (ui) => {
+      const el = document.querySelector('[data-level="advanced"]');
+      inspect(ui, "document.querySelector('[data-level=\"advanced\"]')", el ? [el] : []);
+    },
+    "query-all": (ui) => {
+      const tags = Array.from(document.querySelectorAll("#board .tag"));
+      inspect(ui, "document.querySelectorAll('.tag')", tags, ["Returns a static NodeList containing every matching element."]);
+    },
+    closest: (ui) => {
+      const btn = ui.board.querySelector('[data-action="pick"]');
+      const card = btn ? btn.closest(".card") : null;
+      inspect(ui, "button.closest('.card')", card ? [card] : [], ["Travels up from the nested Pick button to its nearest .card ancestor."]);
+    },
+    "dataset-read": (ui) => {
+      const cards = Array.from(ui.board.querySelectorAll(".card"));
+      inspect(ui, "element.dataset (read all cards)", cards, ["Reads all data-* attributes as camelCase properties on HTMLElement.dataset."]);
+    },
+    "dataset-update": (ui) => {
+      const card = ui.board.querySelector(".card");
+      if (!card) return;
+      const prev = card.dataset.level;
+      const next = nextLevel(prev);
+      card.dataset.level = next;
+      card.dataset.status = "updated";
+      syncCardUI(card);
+      inspect(ui, `card.dataset.level = '${next}'`, [card], [`Updated data-level from "${prev}" to "${next}" and set data-status="updated".`]);
+    },
+    reset: (ui, snapshot) => resetPlayground(ui, snapshot)
+  };
 
-  /**
-   * Runs one of the toolbar selector demos.
-   * @param {string} demoName
-   * @param {object} ui
-   * @param {Map<HTMLElement, Record<string, string>>} initialCardState
-   */
-  function runSelectorDemo(demoName, ui, initialCardState) {
-    switch (demoName) {
-      case "id": {
-        const title = document.getElementById("boardTitle");
-        const matched = title ? [title] : [];
-        highlightElements(ui.board, matched);
-        renderInspector(ui, "document.getElementById('boardTitle')", matched);
-        break;
-      }
-
-      case "query-first": {
-        const firstCard = document.querySelector("#board .card");
-        const matched = firstCard ? [firstCard] : [];
-        highlightElements(ui.board, matched);
-        renderInspector(ui, "document.querySelector('.card')", matched, [
-          "Returns only the first matching element in document order."
-        ]);
-        break;
-      }
-
-      case "query-attr": {
-        const advancedCard = document.querySelector('[data-level="advanced"]');
-        const matched = advancedCard ? [advancedCard] : [];
-        highlightElements(ui.board, matched);
-        renderInspector(
-          ui,
-          "document.querySelector('[data-level=\"advanced\"]')",
-          matched
-        );
-        break;
-      }
-
-      case "query-all": {
-        const tags = Array.from(document.querySelectorAll("#board .tag"));
-        highlightElements(ui.board, tags);
-        renderInspector(ui, "document.querySelectorAll('.tag')", tags, [
-          "Returns a static NodeList containing every matching element."
-        ]);
-        break;
-      }
-
-      case "closest": {
-        const nestedButton = ui.board.querySelector('[data-action="pick"]');
-        const closestCard = nestedButton ? nestedButton.closest(".card") : null;
-        const matched = closestCard ? [closestCard] : [];
-        highlightElements(ui.board, matched);
-        renderInspector(ui, "button.closest('.card')", matched, [
-          "Travels up from the nested Pick button to its nearest .card ancestor."
-        ]);
-        break;
-      }
-
-      case "dataset-read": {
-        const cards = Array.from(ui.board.querySelectorAll(".card"));
-        highlightElements(ui.board, cards);
-        renderInspector(ui, "element.dataset (read all cards)", cards, [
-          "Reads all data-* attributes as camelCase properties on HTMLElement.dataset."
-        ]);
-        break;
-      }
-
-      case "dataset-update": {
-        const firstCard = ui.board.querySelector(".card");
-        if (!firstCard) {
-          return;
-        }
-
-        const previousLevel = firstCard.dataset.level;
-        const nextLevel = getNextLevel(previousLevel);
-        firstCard.dataset.level = nextLevel;
-        firstCard.dataset.status = "updated";
-        syncCardUI(firstCard);
-
-        highlightElements(ui.board, [firstCard]);
-        renderInspector(
-          ui,
-          "card.dataset.level = '" + nextLevel + "'",
-          [firstCard],
-          [
-            `Updated data-level from "${previousLevel}" to "${nextLevel}" and set data-status="updated".`
-          ]
-        );
-        break;
-      }
-
-      case "reset": {
-        resetPlayground(ui, initialCardState);
-        break;
-      }
-
-      default:
-        break;
-    }
-  }
-
-  /**
-   * Handles delegated clicks inside the sample board to demonstrate Element.prototype.closest
-   * and live HTMLElement.dataset mutation.
-   * @param {MouseEvent} event
-   * @param {object} ui
-   */
   function handleBoardClick(event, ui) {
-    const target = event.target;
-    if (!(target instanceof Element)) {
-      return;
-    }
-
-    const actionButton = target.closest("[data-action]");
-    if (actionButton) {
-      const card = actionButton.closest(".card");
-      if (!card) {
-        return;
-      }
-
-      setActiveToolbarButton(ui.buttons, null);
-
-      if (actionButton.dataset.action === "pick") {
-        const nextPicks = Number(card.dataset.picks || 0) + 1;
-        card.dataset.picks = String(nextPicks);
+    if (!(event.target instanceof Element)) return;
+    const actionBtn = event.target.closest("[data-action]");
+    if (actionBtn) {
+      const card = actionBtn.closest(".card");
+      if (!card) return;
+      setActiveButton(ui.buttons, null);
+      if (actionBtn.dataset.action === "pick") {
+        card.dataset.picks = String(Number(card.dataset.picks || 0) + 1);
         card.dataset.status = "picked";
         syncCardUI(card);
-
-        highlightElements(ui.board, [card]);
-        renderInspector(
-          ui,
-          "event.target.closest('.card') + dataset",
-          [card],
-          [
-            `Delegated click on <button data-action="pick"> resolved parent card "${card.dataset.course}".`,
-            `Updated card.dataset.picks to "${card.dataset.picks}" and card.dataset.status to "picked".`
-          ]
-        );
-        return;
+        return inspect(ui, "event.target.closest('.card') + dataset", [card], [
+          `Delegated click on <button data-action="pick"> resolved parent card "${card.dataset.course}".`,
+          `Updated card.dataset.picks to "${card.dataset.picks}" and card.dataset.status to "picked".`
+        ]);
       }
-
-      if (actionButton.dataset.action === "cycle-level") {
-        const previousLevel = card.dataset.level;
-        const nextLevel = getNextLevel(previousLevel);
-        card.dataset.level = nextLevel;
+      if (actionBtn.dataset.action === "cycle-level") {
+        const prev = card.dataset.level;
+        card.dataset.level = nextLevel(prev);
         syncCardUI(card);
-
-        highlightElements(ui.board, [card]);
-        renderInspector(
-          ui,
-          "event.target.closest('.card') + dataset.level",
-          [card],
-          [`Cycled data-level from "${previousLevel}" to "${nextLevel}" on "${card.dataset.course}".`]
-        );
-        return;
+        return inspect(ui, "event.target.closest('.card') + dataset.level", [card], [
+          `Cycled data-level from "${prev}" to "${card.dataset.level}" on "${card.dataset.course}".`
+        ]);
       }
     }
 
-    const clickedTag = target.closest(".tag");
-    if (clickedTag) {
-      const parentCard = clickedTag.closest(".card");
-      setActiveToolbarButton(ui.buttons, null);
-      const matched = parentCard ? [clickedTag, parentCard] : [clickedTag];
-      highlightElements(ui.board, matched);
-      renderInspector(
-        ui,
-        "event.target.closest('.tag') -> .closest('.card')",
-        matched,
-        [
-          `Clicked tag "${clickedTag.textContent.trim()}" (data-topic="${clickedTag.dataset.topic || ""}") inside card "${parentCard ? parentCard.dataset.course : "none"}".`
-        ]
-      );
-      return;
+    const tag = event.target.closest(".tag");
+    if (tag) {
+      const parentCard = tag.closest(".card");
+      setActiveButton(ui.buttons, null);
+      const matched = parentCard ? [tag, parentCard] : [tag];
+      return inspect(ui, "event.target.closest('.tag') -> .closest('.card')", matched, [
+        `Clicked tag "${tag.textContent.trim()}" (data-topic="${tag.dataset.topic || ""}") inside card "${parentCard ? parentCard.dataset.course : "none"}".`
+      ]);
     }
 
-    const clickedListItem = target.closest("#list li");
-    if (clickedListItem) {
-      setActiveToolbarButton(ui.buttons, null);
-      highlightElements(ui.board, [clickedListItem]);
-      renderInspector(
-        ui,
-        "event.target.closest('#list li')",
-        [clickedListItem],
-        [`Matched list step ${clickedListItem.dataset.step || "unknown"} via event delegation.`]
-      );
+    const listItem = event.target.closest("#list li");
+    if (listItem) {
+      setActiveButton(ui.buttons, null);
+      inspect(ui, "event.target.closest('#list li')", [listItem], [
+        `Matched list step ${listItem.dataset.step || "unknown"} via event delegation.`
+      ]);
     }
   }
 
-  /**
-   * Initializes the DOM Selectors Playground.
-   */
-  function init() {
-    const ui = {
-      board: document.getElementById("board"),
-      buttons: document.getElementById("buttons"),
-      method: document.getElementById("inspectorMethod"),
-      count: document.getElementById("inspectorCount"),
-      element: document.getElementById("inspectorElement"),
-      dataset: document.getElementById("inspectorDataset"),
-      log: document.getElementById("log")
-    };
+  const ui = {
+    board: document.getElementById("board"),
+    buttons: document.getElementById("buttons"),
+    method: document.getElementById("inspectorMethod"),
+    count: document.getElementById("inspectorCount"),
+    element: document.getElementById("inspectorElement"),
+    dataset: document.getElementById("inspectorDataset"),
+    log: document.getElementById("log")
+  };
+  if (Object.values(ui).some((el) => !el)) return;
 
-    if (
-      !ui.board ||
-      !ui.buttons ||
-      !ui.method ||
-      !ui.count ||
-      !ui.element ||
-      !ui.dataset ||
-      !ui.log
-    ) {
-      return;
-    }
+  const snapshot = new Map();
+  ui.board.querySelectorAll(".card").forEach((card) => snapshot.set(card, { ...card.dataset }));
 
-    const initialCardState = captureInitialCardState(ui.board);
+  ui.buttons.addEventListener("click", (event) => {
+    const btn = event.target.closest("button[data-demo]");
+    if (!btn || !demos[btn.dataset.demo]) return;
+    setActiveButton(ui.buttons, btn.dataset.demo === "reset" ? null : btn);
+    demos[btn.dataset.demo](ui, snapshot);
+  });
 
-    ui.buttons.addEventListener("click", (event) => {
-      const button = event.target.closest("button[data-demo]");
-      if (!button) {
-        return;
-      }
-
-      const demoName = button.dataset.demo;
-      setActiveToolbarButton(ui.buttons, demoName === "reset" ? null : button);
-      runSelectorDemo(demoName, ui, initialCardState);
-    });
-
-    ui.board.addEventListener("click", (event) => {
-      handleBoardClick(event, ui);
-    });
-  }
-
-  init();
+  ui.board.addEventListener("click", (event) => handleBoardClick(event, ui));
 })();
