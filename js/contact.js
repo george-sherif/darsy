@@ -1,85 +1,52 @@
-(() => {
-  "use strict";
-  const form = document.getElementById("contactForm");
-  if (!(form instanceof HTMLFormElement)) return;
+const form = document.getElementById("contactForm");
+const okMessage = document.getElementById("okMessage");
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const fieldNames = ["name", "email", "topic", "message"];
 
-  const successEl = document.getElementById("okMessage");
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const fieldNames = ["name", "email", "topic", "message"];
-  const touched = new Set();
+function checkField(name, value) {
+  const errorBox = document.getElementById(name + "Error");
+  let message = "";
 
-  function getErrorMessage(name, rawValue) {
-    const value = rawValue.trim();
-    if (name === "name") return !value ? "Please enter your full name." : value.length < 3 ? "Name must be at least 3 characters long." : "";
-    if (name === "email") return !value ? "Please enter your email address." : !emailPattern.test(value) ? "Please enter a valid email address (e.g. student@example.com)." : "";
-    if (name === "topic") return value === "" ? "Please select a topic for your message." : "";
-    if (name === "message") return !value ? "Please enter a message." : value.length < 20 ? `Message must be at least 20 characters (${value.length}/20).` : "";
-    return "";
+  if (name === "name" && value.trim().length < 3) {
+    message = "Write your name please.";
+  } else if (name === "email" && !emailPattern.test(value.trim())) {
+    message = "This email does not look right.";
+  } else if (name === "topic" && value === "") {
+    message = "Choose a topic.";
+  } else if (name === "message" && value.trim().length < 20) {
+    message = "Write a bit more, at least 20 characters.";
   }
 
-  function setFieldUI(input, errorBox, message, showValid) {
-    const isInvalid = message !== "";
-    if (errorBox) errorBox.textContent = message;
-    if (!input) return;
-    input.classList.toggle("bad", isInvalid);
-    input.classList.toggle("valid", !isInvalid && showValid);
-    if (isInvalid) input.setAttribute("aria-invalid", "true");
-    else if (showValid) input.setAttribute("aria-invalid", "false");
-    else input.removeAttribute("aria-invalid");
-  }
+  const input = form.elements[name];
+  errorBox.textContent = message;
+  input.classList.toggle("bad", message !== "");
+  input.classList.toggle("valid", message === "");
+  return message === "";
+}
 
-  function checkField(name, value) {
-    const input = form.elements[name];
-    const errorBox = document.getElementById(name + "Error");
-    const message = getErrorMessage(name, value);
-    setFieldUI(input instanceof HTMLElement ? input : null, errorBox, message, message === "");
-    return message === "";
-  }
-
-  function showSuccess(message) {
-    if (!successEl) return;
-    successEl.textContent = message;
-    successEl.classList.toggle("visible", message !== "");
-  }
-
-  fieldNames.forEach((fieldName) => {
-    const input = form.elements[fieldName];
-    if (!(input instanceof HTMLElement)) return;
-    const errorBox = document.getElementById(fieldName + "Error");
-    const eventType = input.tagName === "SELECT" ? "change" : "input";
-
-    input.addEventListener("blur", () => {
-      touched.add(fieldName);
+fieldNames.forEach((fieldName) => {
+  const input = form.elements[fieldName];
+  const eventType = input.tagName === "SELECT" ? "change" : "input";
+  input.addEventListener("blur", () => checkField(fieldName, input.value));
+  input.addEventListener(eventType, () => {
+    okMessage.textContent = "";
+    okMessage.classList.remove("visible");
+    if (document.getElementById(fieldName + "Error").textContent !== "") {
       checkField(fieldName, input.value);
-    });
-
-    input.addEventListener(eventType, () => {
-      showSuccess("");
-      if (eventType === "change") touched.add(fieldName);
-      const message = getErrorMessage(fieldName, input.value);
-      const hasError = errorBox ? errorBox.textContent !== "" : false;
-      if (touched.has(fieldName) || hasError) checkField(fieldName, input.value);
-      else if (message === "") setFieldUI(input, errorBox, "", true);
-    });
-  });
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    let firstInvalid = null;
-    fieldNames.forEach((fieldName) => {
-      touched.add(fieldName);
-      if (!checkField(fieldName, form.elements[fieldName].value) && !firstInvalid) {
-        firstInvalid = form.elements[fieldName];
-      }
-    });
-    if (firstInvalid) {
-      showSuccess("");
-      firstInvalid.focus();
-      return;
     }
-    form.reset();
-    touched.clear();
-    fieldNames.forEach((name) => setFieldUI(form.elements[name], document.getElementById(name + "Error"), "", false));
-    showSuccess("Thanks! Your message has been sent. We will reply by email soon.");
   });
-})();
+});
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  let allValid = true;
+  fieldNames.forEach((fieldName) => {
+    if (!checkField(fieldName, form.elements[fieldName].value)) allValid = false;
+  });
+  if (!allValid) return;
+
+  form.reset();
+  fieldNames.forEach((name) => form.elements[name].classList.remove("valid", "bad"));
+  okMessage.textContent = "Thanks! Your message has been sent. We will reply by email soon.";
+  okMessage.classList.add("visible");
+});

@@ -1,138 +1,71 @@
-// Single course details page: reads ?id= from the URL and manages enrolment state.
 const STORAGE_KEY = "darsy-enrolled";
-
-function createEl(tag, className, text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text !== undefined && text !== null) el.textContent = String(text);
-  return el;
-}
+const container = document.getElementById("course");
+const breadcrumbEl = document.getElementById("breadcrumbTitle");
 
 function getIdFromUrl() {
-  const rawId = new URLSearchParams(window.location.search).get("id");
-  const trimmed = rawId ? rawId.trim() : "";
-  return trimmed || null;
+  const params = new URLSearchParams(window.location.search);
+  return params.get("id");
 }
 
-function findCourseById(id) {
-  if (!id || typeof courses === "undefined" || !Array.isArray(courses)) return null;
-  const target = String(id).trim().toLowerCase();
-  return courses.find((c) => String(c.id).trim().toLowerCase() === target) || null;
-}
+const course = courses.find((c) => c.id === getIdFromUrl());
 
-function getEnrolledIds() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (err) {
-    return [];
-  }
-}
-
-function saveEnrolledIds(ids) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
-  } catch (err) {}
-}
-
-function isCourseEnrolled(ids, id) {
-  return ids.some((savedId) => String(savedId) === String(id));
-}
-
-function renderNotFound(container, breadcrumbEl, requestedId) {
+if (!course) {
   document.title = "Course not found - درسي";
-  if (breadcrumbEl) breadcrumbEl.textContent = "Course not found";
-  container.innerHTML = "";
-  const section = createEl("section", "course-not-found");
-  const msg = requestedId
-    ? `We could not find a course matching "${requestedId}". It may have been moved or removed.`
-    : "No course ID was provided in the page URL.";
-  const backLink = createEl("a", "back-link", "Back to all courses");
-  backLink.href = "index.html";
-  section.append(createEl("h1", "", "Course not found"), createEl("p", "", msg), backLink);
-  container.appendChild(section);
-}
+  breadcrumbEl.textContent = "Course not found";
+  container.innerHTML =
+    `<div class="course-not-found"><h1>Course not found</h1>` +
+    `<p>We could not find the requested course.</p>` +
+    `<a class="back-link" href="index.html">Back to all courses</a></div>`;
+} else {
+  document.title = course.title + " - درسي";
+  breadcrumbEl.textContent = course.title;
 
-function renderCourse(container, breadcrumbEl, course) {
-  document.title = `${course.title} - درسي`;
-  if (breadcrumbEl) breadcrumbEl.textContent = course.title;
-  container.innerHTML = "";
+  const tagsHtml = course.tags.map((t) => `<span class="tag">${t}</span>`).join("");
+  const modulesHtml = course.modules.map((m, i) => `<li>${i + 1}. ${m}</li>`).join("");
 
-  const left = createEl("div", "left");
-  const badges = createEl("div", "course-badges");
-  badges.append(createEl("span", "badge", course.category), createEl("span", "badge level", course.level));
-  left.append(badges, createEl("h1", "", course.title), createEl("p", "", course.about));
+  container.innerHTML =
+    `<div class="left">` +
+      `<div class="course-badges"><span class="badge">${course.category}</span><span class="badge level">${course.level}</span></div>` +
+      `<h1>${course.title}</h1><p>${course.about}</p>` +
+      `<div class="tags">${tagsHtml}</div>` +
+      `<h2>Course modules</h2><ul>${modulesHtml}</ul>` +
+    `</div>` +
+    `<aside class="side">` +
+      `<p class="price">${course.price} EGP</p>` +
+      `<dl>` +
+        `<div><dt>Instructor</dt><dd>${course.teacher}</dd></div>` +
+        `<div><dt>Duration</dt><dd>${course.hours} hours</dd></div>` +
+        `<div><dt>Category</dt><dd>${course.category}</dd></div>` +
+        `<div><dt>Level</dt><dd>${course.level}</dd></div>` +
+        `<div><dt>Modules</dt><dd>${course.modules.length} modules</dd></div>` +
+        `<div><dt>Students</dt><dd>${course.students.toLocaleString()}</dd></div>` +
+      `</dl>` +
+      `<button type="button" id="enrolBtn"></button>` +
+      `<p class="enrol-note" id="enrolNote"></p>` +
+    `</aside>`;
 
-  if (Array.isArray(course.tags) && course.tags.length > 0) {
-    const tagsWrap = createEl("div", "tags");
-    course.tags.forEach((tag) => tagsWrap.appendChild(createEl("span", "tag", tag)));
-    left.appendChild(tagsWrap);
-  }
-
-  left.appendChild(createEl("h2", "", "Course modules"));
-  const moduleList = document.createElement("ul");
-  const modules = Array.isArray(course.modules) ? course.modules : [];
-  modules.forEach((name, i) => moduleList.appendChild(createEl("li", "", `${i + 1}. ${name}`)));
-  left.appendChild(moduleList);
-
-  const side = createEl("aside", "side");
-  side.appendChild(createEl("p", "price", `${course.price} EGP`));
-
-  const metaList = document.createElement("dl");
-  [
-    ["Instructor", course.teacher],
-    ["Duration", `${course.hours} hours`],
-    ["Category", course.category],
-    ["Level", course.level],
-    ["Modules", `${modules.length} modules`],
-    ["Students", Number(course.students).toLocaleString()]
-  ].forEach(([label, value]) => {
-    const row = document.createElement("div");
-    row.append(createEl("dt", "", label), createEl("dd", "", value));
-    metaList.appendChild(row);
-  });
-
-  const enrolBtn = createEl("button", "", "");
-  enrolBtn.type = "button";
-  enrolBtn.id = "enrolBtn";
-
-  const enrolNote = createEl("p", "enrol-note", "");
-  enrolNote.id = "enrolNote";
-  enrolNote.setAttribute("aria-live", "polite");
-
-  side.append(metaList, enrolBtn, enrolNote);
-  container.append(left, side);
+  const enrolBtn = document.getElementById("enrolBtn");
+  const enrolNote = document.getElementById("enrolNote");
 
   function updateEnrolUI() {
-    const enrolled = isCourseEnrolled(getEnrolledIds(), course.id);
-    enrolBtn.textContent = enrolled ? "Enrolled (click to unenrol)" : "Enrol in this course";
-    enrolBtn.classList.toggle("done", enrolled);
-    enrolBtn.setAttribute("aria-pressed", String(enrolled));
-    enrolNote.textContent = enrolled
+    const enrolled = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const isEnrolled = enrolled.includes(course.id);
+    enrolBtn.textContent = isEnrolled ? "Enrolled (click to unenrol)" : "Enrol in this course";
+    enrolBtn.classList.toggle("done", isEnrolled);
+    enrolNote.textContent = isEnrolled
       ? "You are enrolled in this course. Your status is saved in this browser."
       : "Save this course to track it on the catalogue page.";
-    enrolNote.classList.toggle("is-enrolled", enrolled);
+    enrolNote.classList.toggle("is-enrolled", isEnrolled);
   }
 
   enrolBtn.addEventListener("click", () => {
-    const ids = getEnrolledIds();
-    const updated = isCourseEnrolled(ids, course.id)
-      ? ids.filter((savedId) => String(savedId) !== String(course.id))
-      : [...ids, course.id];
-    saveEnrolledIds(updated);
+    const enrolled = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const pos = enrolled.indexOf(course.id);
+    if (pos === -1) enrolled.push(course.id);
+    else enrolled.splice(pos, 1);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(enrolled));
     updateEnrolUI();
   });
 
-  window.addEventListener("storage", (e) => { if (e.key === STORAGE_KEY) updateEnrolUI(); });
   updateEnrolUI();
 }
-
-(() => {
-  const container = document.getElementById("course");
-  if (!container) return;
-  const breadcrumbEl = document.getElementById("breadcrumbTitle");
-  const requestedId = getIdFromUrl();
-  const course = findCourseById(requestedId);
-  if (course) renderCourse(container, breadcrumbEl, course);
-  else renderNotFound(container, breadcrumbEl, requestedId);
-})();
