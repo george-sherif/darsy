@@ -34,13 +34,13 @@ Each member works on their own branch and opens a Pull Request to `main`:
 
 | Member | Branch | Task |
 | --- | --- | --- |
-| George Sherif Samir Zaki | `main` | Team leader, repo setup, `index.html`, PR review and merge |
+| George Sherif | `main` | Team leader, repo setup, `index.html`, PR review and merge |
 | Marwan Ahmed | `feat/catalogue-logic` | `js/catalogue.js` (search, filter, `toSorted`, `Math.sumPrecise`, Escape key) |
-| Hamza | `feat/course-page` | `course.html` and `js/course.js` (`?id=` routing and `localStorage`) |
+| Hamza Mohamed | `feat/course-page` | `course.html` and `js/course.js` (`?id=` routing and `localStorage`) |
 | Marwan Ali | `feat/js-interactions` | `selectors.html`, `js/selectors.js`, and `js/contact.js` validation |
 | Hana Abogabal | `feat/contact-html` | `contact.html` form HTML and labels |
 | Roaa mohamed | `feat/course-data` | `js/data.js` courses array |
-| Nada Mohamed Ibrahim | `feat/design-wireframe` | `design/wireframe.svg` and `design/wireframe.png` |
+| Nada Mohamed | `feat/design-wireframe` | `design/wireframe.svg` and `design/wireframe.png` |
 | Jumana Girgies | `feat/css-styling` | `css/style.css` colors and card styling |
 | Nour Magdy | `docs/p8-p9-report` | P8 and P9 report sections |
 | Nour Mohamed | `docs/qa-screenshots` | P10 and M3 screenshots and mobile check |
