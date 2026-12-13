@@ -1,6 +1,6 @@
 # Darsy (درسي)
 
-ICT 213 (Web Programming) - Assignment 2.
+ICT 213 Web Programming I - Assignment 2.
 A small course website made with plain HTML, CSS, and JavaScript. Students can search and filter courses, open any course page, save courses in the browser, and test DOM selectors.
 
 ## Pages
